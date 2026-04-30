@@ -1,25 +1,18 @@
-<!-- main/src/App.vue -->
 <template>
   <div id="app">
-    <nav style="padding: 10px; background: #eee">
-      <a-menu v-model:selectedKeys="current" mode="horizontal" :items="items" />
-    </nav>
-
-    <!-- 微应用容器：必须始终存在，且不被 Vue 动态控制 -->
+    <TopBar></TopBar>
+    <!-- 微应用容器 -->
     <div id="micro-container"></div>
-    <!-- 首页内容（仅当路径为 / 时显示） -->
-    <div v-if="currentPath === '/'" style="padding: 20px; color: gray">
-      <h2>欢迎来到微前端主应用！</h2>
-      <p>请点击上方按钮切换子应用。</p>
-    </div>
-    <router-view />
+    <a-config-provider :theme="themeConfig">
+      <router-view />
+    </a-config-provider>
   </div>
 </template>
 
 <script setup>
 import { h, ref, onMounted, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
-import { MailOutlined, AppstoreOutlined } from '@ant-design/icons-vue'
+import TopBar from './components/TopBar.vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -37,22 +30,19 @@ const current = ref(['mail'])
 const items = ref([
   {
     key: 'Homepage',
-    icon: () => h(MailOutlined),
     label: '首页',
     title: 'Homepage',
     onClick: () => go('/'),
   },
   {
     key: 'app-a',
-    icon: () => h(AppstoreOutlined),
-    label: 'A 应用',
+    label: 'A应用',
     title: 'app-a',
     onClick: () => go('/app-a'),
   },
   {
     key: 'app-b',
-    icon: () => h(AppstoreOutlined),
-    label: 'B 应用',
+    label: 'B应用',
     title: 'app-b',
     onClick: () => go('/app-b'),
   },
@@ -70,3 +60,33 @@ const go = (path) => {
   window.history.pushState(null, '', path)
 }
 </script>
+
+<style lang="less">
+// .nav-bar {
+//   margin: 0 auto;
+//   width: 100%;
+//   max-width: 500px;
+//   padding: 0 20px;
+
+//   .ant-menu-horizontal {
+//     display: flex;
+//     justify-content: space-between;
+//     align-items: center;
+//     width: 100%;
+
+//     // 重置 Ant Design 的默认样式
+//     &::before {
+//       display: none !important; // 隐藏 ::before 元素
+//     }
+//     // 重置 Ant Design 的默认样式
+//     &::after {
+//       display: none !important; // 隐藏 ::before 元素
+//     }
+//   }
+
+//   ul {
+//     display: flex;
+//     align-items: center;
+//     justify-content: space-between;
+//   }
+// }</style>
